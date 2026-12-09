@@ -5,6 +5,7 @@ import { visibleChapters } from '../lib/journey'
 import { Arrow } from './Arrow'
 import { SceneContent } from './SceneContent'
 import { SectionDecor } from './SectionDecor'
+import { FlowerFinale } from './FlowerFinale'
 
 interface Props {
   scenes: Scene[]
@@ -12,9 +13,17 @@ interface Props {
   onReveal: () => void
   onRestart: () => void
   transitioning: boolean
+  reduced: boolean
 }
 
-export function StoryChapters({ scenes, state, onReveal, onRestart, transitioning }: Props) {
+export function StoryChapters({
+  scenes,
+  state,
+  onReveal,
+  onRestart,
+  transitioning,
+  reduced,
+}: Props) {
   const chapters = visibleChapters(scenes, state)
   return (
     <main className="scroll-story" id="story" aria-label="A few honest words">
@@ -40,7 +49,7 @@ export function StoryChapters({ scenes, state, onReveal, onRestart, transitionin
             </span>
             <div className="section-inner">
               <div className="chapter-index" data-motion="index" aria-hidden="true">
-                <span className="chapter-index-label">Ranfession · page</span>
+                <span className="chapter-index-label">A letter for you</span>
                 <span className="chapter-index-count">
                   {String(pageNumber).padStart(2, '0')} <i />{' '}
                   {String(scenes.length).padStart(2, '0')}
@@ -71,7 +80,7 @@ export function StoryChapters({ scenes, state, onReveal, onRestart, transitionin
                           <span>{scene.revealLabel ?? storyConfig.labels.reveal}</span>
                           <Arrow />
                         </button>
-                        <p className="action-note">One honest click, when you're ready.</p>
+                        <p className="action-note">Open this part when you’re ready.</p>
                       </>
                     ) : (
                       next && (
@@ -85,6 +94,10 @@ export function StoryChapters({ scenes, state, onReveal, onRestart, transitionin
                 )}
                 {scene.type === 'closing' && (
                   <div className="section-actions" data-motion="soft">
+                    <a className="text-link bouquet-invitation" href="#bouquet">
+                      {storyConfig.bouquet.invitation}
+                      <Arrow down />
+                    </a>
                     <button
                       className="primary-button"
                       type="button"
@@ -94,14 +107,14 @@ export function StoryChapters({ scenes, state, onReveal, onRestart, transitionin
                       <span>{storyConfig.labels.replay}</span>
                       <Arrow />
                     </button>
-                    <p className="action-note">A few honest words. Nothing owed.</p>
+                    <p className="action-note">Keep this page for as long as you like.</p>
                   </div>
                 )}
               </SceneContent>
             </div>
             {scene.type === 'narrative' && next && (
               <a className="scroll-cue" data-motion="soft" href={`#chapter-${next.id}`}>
-                <span>{index === 0 ? 'Scroll to let it unfold' : 'A little further'}</span>
+                <span>{index === 0 ? 'Scroll to let it unfold' : next.label}</span>
                 <span className="scroll-cue-line" aria-hidden="true" />
               </a>
             )}
@@ -109,6 +122,7 @@ export function StoryChapters({ scenes, state, onReveal, onRestart, transitionin
           </section>
         )
       })}
+      {state.confessionRevealed && <FlowerFinale reduced={reduced} />}
     </main>
   )
 }

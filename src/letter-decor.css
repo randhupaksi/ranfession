@@ -1,0 +1,440 @@
+/* Margin objects belong to the letter; they never cover or intercept its words. */
+[data-ambient] {
+  transform-box: fill-box;
+}
+.bloom-star > span {
+  display: inline-block;
+}
+.section-confession .scene-content {
+  position: relative;
+  isolation: isolate;
+}
+.confession-bloom {
+  position: absolute;
+  inset: -90px -8%;
+  z-index: -1;
+  pointer-events: none;
+  color: var(--rose);
+}
+.confession-bloom svg {
+  position: absolute;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.bloom-halo {
+  width: min(760px, 100%);
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.18;
+}
+.bloom-petal {
+  position: absolute;
+  left: var(--petal-x);
+  top: var(--petal-y);
+  transform: rotate(var(--petal-turn));
+}
+.bloom-petal i {
+  display: block;
+  width: 14px;
+  height: 24px;
+  border: 1px solid currentColor;
+  border-radius: 80% 0 80% 15%;
+  background: color-mix(in srgb, var(--rose) 9%, transparent);
+  opacity: 0.65;
+}
+.bloom-heart {
+  width: 58px;
+  opacity: 0.55;
+}
+.bloom-heart-0 {
+  left: 3%;
+  top: 34%;
+  transform: rotate(-18deg);
+}
+.bloom-heart-1 {
+  right: 3%;
+  top: 34%;
+  transform: rotate(18deg);
+}
+.bloom-heart-2 {
+  left: 18%;
+  top: 2%;
+  width: 42px;
+  transform: rotate(-8deg);
+}
+.bloom-heart-3 {
+  right: 18%;
+  top: 2%;
+  width: 42px;
+  transform: rotate(8deg);
+}
+.bloom-heart-4 {
+  left: 20%;
+  bottom: 3%;
+  width: 36px;
+}
+.bloom-heart-5 {
+  right: 20%;
+  bottom: 3%;
+  width: 36px;
+}
+.bloom-star {
+  position: absolute;
+  color: var(--champagne);
+  font-size: 26px;
+}
+.bloom-star-a {
+  top: 22%;
+  left: 20%;
+}
+.bloom-star-b {
+  top: 22%;
+  right: 20%;
+}
+.bloom-star-c {
+  bottom: 22%;
+  left: 9%;
+  font-size: 13px;
+}
+.bloom-star-d {
+  bottom: 22%;
+  right: 9%;
+  font-size: 13px;
+}
+.bloom-ribbon {
+  width: 65%;
+  left: 17.5%;
+  bottom: 4%;
+  opacity: 0.65;
+}
+@media (max-width: 700px) {
+  .confession-bloom {
+    inset: -65px -5%;
+  }
+  .bloom-heart {
+    width: 32px;
+  }
+  .bloom-petal i {
+    width: 9px;
+    height: 16px;
+  }
+  .bloom-star-a {
+    left: 9%;
+    top: 10%;
+  }
+  .bloom-star-b {
+    right: 9%;
+    top: 10%;
+  }
+  .bloom-ribbon {
+    width: 90%;
+    left: 5%;
+    bottom: 0;
+  }
+}
+.letter-art-story {
+  inset: 0;
+  width: auto;
+  opacity: 1;
+}
+.decor-drawing {
+  position: absolute;
+  width: clamp(150px, 18vw, 260px);
+  right: 2%;
+  bottom: 8px;
+  opacity: 0.65;
+}
+.decor-drawing svg {
+  display: block;
+  stroke-width: 1.3;
+}
+.decor-detail {
+  position: absolute;
+  display: block;
+  color: inherit;
+}
+.decor-drift {
+  transform-origin: center;
+}
+.decor-mini {
+  position: absolute;
+  top: 32px;
+  left: 3%;
+  width: 76px;
+  opacity: 0.55;
+}
+.decor-mini svg {
+  display: block;
+  stroke-width: 1.1;
+}
+.decor-editorial .decor-mini {
+  top: auto;
+  bottom: 25px;
+  left: 8%;
+  transform: rotate(-14deg);
+}
+.decor-keepsakes .decor-mini {
+  top: auto;
+  bottom: 24px;
+  left: 3%;
+}
+.decor-quotation .decor-mini {
+  top: 30px;
+  left: 8%;
+  width: 95px;
+}
+.decor-realization .decor-mini {
+  left: auto;
+  right: 8%;
+  top: 20px;
+}
+.decor-horizon .decor-mini {
+  top: 20px;
+  left: 4%;
+}
+.decor-letter .decor-mini {
+  top: auto;
+  bottom: 25px;
+  left: auto;
+  right: 8%;
+  transform: rotate(12deg);
+}
+.decor-quiet .decor-mini {
+  top: auto;
+  bottom: 25px;
+  left: 5%;
+  width: 90px;
+}
+.decor-confession .decor-mini {
+  top: 24px;
+  left: auto;
+  right: 6%;
+  color: var(--rose);
+}
+.decor-closing .decor-mini {
+  top: auto;
+  bottom: 30px;
+  left: auto;
+  right: 10%;
+}
+.envelope-thread {
+  position: absolute;
+  inset: 16% -8px 12%;
+  border: 1px solid #81674766;
+  border-radius: 45% 35% 42% 30%;
+  transform: rotate(-12deg);
+}
+.letter-art-hero::before {
+  content: '';
+  position: absolute;
+  width: 55px;
+  height: 65px;
+  border: 1px dashed currentColor;
+  right: 8%;
+  top: -125px;
+  transform: rotate(12deg);
+  opacity: 0.65;
+}
+.letter-art-hero::after {
+  content: 'with a little courage';
+  position: absolute;
+  right: 6%;
+  bottom: -45px;
+  font: italic 18px var(--serif);
+  color: var(--champagne);
+  transform: rotate(-4deg);
+}
+.decor-editorial .decor-drawing {
+  top: 25px;
+  bottom: auto;
+  transform: rotate(-12deg);
+}
+.decor-editorial .decor-detail-a {
+  width: 36px;
+  height: 48px;
+  left: 3%;
+  bottom: 35px;
+  border: 1px dashed currentColor;
+  transform: rotate(9deg);
+  opacity: 0.4;
+}
+.decor-keepsakes {
+  color: #795d45;
+}
+.decor-keepsakes .decor-drawing {
+  top: 28px;
+  bottom: auto;
+  right: 3%;
+  width: 190px;
+  transform: rotate(14deg);
+}
+.decor-keepsakes .decor-detail-a,
+.decor-letter .decor-detail-a {
+  width: 92px;
+  height: 24px;
+  top: 0;
+  left: 42%;
+  background: #b3986a33;
+  clip-path: polygon(3% 0, 96% 0, 100% 25%, 97% 55%, 100% 100%, 0 100%, 3% 70%, 0 25%);
+  transform: rotate(-6deg);
+}
+.decor-quotation .decor-drawing {
+  left: 1%;
+  right: auto;
+  bottom: 18px;
+  width: 210px;
+  transform: rotate(-7deg);
+}
+.decor-quotation .decor-detail-b {
+  top: 42px;
+  right: 7%;
+  width: 54px;
+  height: 54px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.decor-quotation .decor-detail-b::after {
+  content: '';
+  position: absolute;
+  inset: 7px -8px -7px 8px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+}
+.decor-realization .decor-drawing {
+  right: 1%;
+  bottom: 6px;
+  width: 230px;
+}
+.decor-realization .decor-detail-a {
+  top: 45px;
+  left: 4%;
+  width: 65px;
+  height: 12px;
+  border-block: 1px solid currentColor;
+  transform: rotate(-18deg);
+  opacity: 0.35;
+}
+.decor-horizon .decor-drawing {
+  left: 2%;
+  right: auto;
+  width: 180px;
+  bottom: 5px;
+}
+.decor-horizon .decor-detail-a {
+  top: 25px;
+  right: 5%;
+  width: 45px;
+  height: 70px;
+  border: 1px solid currentColor;
+  border-radius: 25px 25px 0 0;
+  opacity: 0.35;
+}
+.decor-letter .decor-drawing {
+  top: 45px;
+  bottom: auto;
+  right: 3%;
+  width: 170px;
+  transform: rotate(13deg);
+}
+.decor-letter .decor-detail-a {
+  top: 120px;
+  left: 24%;
+}
+.decor-letter .decor-detail-b {
+  bottom: 45px;
+  left: 6%;
+  width: 50px;
+  height: 50px;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.4;
+}
+.decor-quiet .decor-drawing {
+  right: 2%;
+  bottom: 18px;
+  width: 175px;
+}
+.decor-quiet .decor-detail-a {
+  left: 7%;
+  top: 50px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow:
+    19px 26px 0 -1px currentColor,
+    -12px 61px 0 -1px currentColor;
+}
+.decor-confession .decor-drawing {
+  width: 190px;
+  right: 3%;
+  bottom: 15px;
+  color: var(--rose);
+}
+.decor-confession .decor-detail-a {
+  left: 4%;
+  top: 55px;
+  width: 75px;
+  height: 75px;
+  border-top: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+  opacity: 0.35;
+}
+.decor-closing {
+  color: #795d45;
+}
+.decor-closing .decor-drawing {
+  top: 40px;
+  bottom: auto;
+  right: 2%;
+  transform: rotate(-9deg);
+}
+.decor-closing .decor-detail-b {
+  bottom: 25px;
+  left: 10%;
+  width: 100px;
+  height: 18px;
+  border-bottom: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+@media (max-width: 900px) {
+  .letter-art-story .decor-mini {
+    top: 10px;
+    bottom: auto;
+    left: auto;
+    right: 14px;
+    width: 48px;
+    opacity: 0.5;
+  }
+  .letter-art-story .decor-drawing {
+    width: 110px;
+    top: auto;
+    bottom: 5px;
+    right: 12px;
+    left: auto;
+    opacity: 0.55;
+  }
+  .letter-art-story .decor-detail-a {
+    top: 22px;
+    left: 16px;
+    width: 32px;
+    height: 12px;
+  }
+  .letter-art-story .decor-detail-b {
+    display: none;
+  }
+  .decor-keepsakes .decor-drawing,
+  .decor-closing .decor-drawing {
+    width: 120px;
+  }
+}
+@media (max-width: 700px) {
+  .letter-art-hero::before,
+  .letter-art-hero::after {
+    display: none;
+  }
+}

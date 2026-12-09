@@ -1,0 +1,124 @@
+.flower-finale {
+  position: relative;
+  overflow: clip;
+  padding: 100px var(--gutter) 110px;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 65%, #29483b38, transparent 58%), var(--charcoal);
+  scroll-margin-top: 80px;
+}
+.bouquet-copy {
+  position: relative;
+  z-index: 1;
+}
+.bouquet-copy .scene-eyebrow {
+  justify-content: center;
+  color: var(--champagne);
+}
+.bouquet-copy h2 {
+  margin: 24px 0 0;
+  font: clamp(38px, 5.5vw, 76px)/1.1 var(--serif);
+  letter-spacing: -0.045em;
+}
+.bouquet-copy h2 em {
+  color: var(--champagne);
+  font-weight: 400;
+}
+.bouquet-stage {
+  position: relative;
+  width: min(100%, 980px);
+  margin: 35px auto 0;
+  isolation: isolate;
+}
+.bouquet-garden {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 85svh;
+  overflow: visible;
+}
+.bouquet-light {
+  position: absolute;
+  inset: 12% 0 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #c3a8790d, transparent 65%);
+}
+.bouquet-shadow {
+  fill: var(--champagne);
+  opacity: 0.1;
+}
+.bouquet-leaf {
+  transform-box: fill-box;
+  transform-origin: 0% 90%;
+}
+.bouquet-petal {
+  transform-box: fill-box;
+  transform-origin: 50% 98%;
+}
+.bouquet-flower,
+.bouquet-center,
+.bouquet-base,
+.bouquet-mote {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bouquet-afterword {
+  position: relative;
+  margin: -15px auto 0;
+}
+.bouquet-afterword p {
+  font: italic 21px/1.6 var(--serif);
+  color: var(--champagne);
+}
+.bouquet-afterword .text-link {
+  display: inline-flex;
+  gap: 12px;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 12px;
+}
+.bouquet-invitation {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #705246;
+}
+.section-closing .section-actions {
+  flex-wrap: wrap;
+}
+html[data-theme='light'] .flower-finale {
+  background: radial-gradient(ellipse at 50% 65%, #c7d2bb50, transparent 60%), var(--charcoal);
+}
+html[data-theme='light'] .bouquet-shadow {
+  opacity: 0.18;
+}
+html[data-theme='light'] .bouquet-mote {
+  fill: #9c7954;
+}
+@media (max-width: 700px) {
+  .flower-finale {
+    padding: 75px 12px 110px;
+  }
+  .bouquet-copy {
+    padding-inline: 16px;
+  }
+  .bouquet-copy h2 {
+    font-size: clamp(35px, 9vw, 52px);
+  }
+  .bouquet-copy .scene-eyebrow {
+    font-size: 10px;
+  }
+  .bouquet-stage {
+    width: 120%;
+    margin: 40px -10% 0;
+  }
+  .bouquet-afterword {
+    margin-top: 15px;
+  }
+  .bouquet-afterword p {
+    font-size: 18px;
+  }
+  .section-closing .bouquet-invitation {
+    font-size: 13px;
+  }
+}

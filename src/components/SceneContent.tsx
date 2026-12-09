@@ -1,6 +1,7 @@
 import type { ReactNode, RefObject } from 'react'
 import type { Scene } from '../content/story'
 import { storyConfig } from '../content/story'
+import { ConfessionBloom } from './ConfessionBloom'
 
 function motionWords(text: string) {
   const words = text.trim().split(/\s+/)
@@ -39,6 +40,7 @@ export function SceneContent({
     <div
       className={`scene-content layout-${scene.type === 'narrative' ? scene.layout : scene.type} ${confessed ? 'is-confessed' : ''}`}
     >
+      {confessed && <ConfessionBloom />}
       {scene.type === 'invitation' && (
         <span className="scene-aside-label" data-motion="soft" aria-hidden="true">
           A NOTE, JUST FOR YOU
@@ -121,7 +123,9 @@ export function SceneContent({
       {scene.type === 'confession' && (
         <div className="confession-body" data-motion="lift" aria-live="polite" aria-atomic="true">
           {confessed && <span className="sr-only">{scene.confession}</span>}
-          <p className="scene-body">{confessed ? scene.supporting : scene.introduction}</p>
+          <p className={`scene-body ${confessed ? 'confession-supporting' : ''}`}>
+            {confessed ? scene.supporting : scene.introduction}
+          </p>
         </div>
       )}
       {scene.type === 'closing' && (
@@ -130,12 +134,35 @@ export function SceneContent({
           <p className="signature">
             {storyConfig.senderName.trim()
               ? `With warmth, ${storyConfig.senderName.trim()}`
-              : 'With a little more courage than before.'}
+              : 'With warmth, always.'}
           </p>
           <span className="closing-star" data-motion="ornament" aria-hidden="true">
             ✧
           </span>
         </div>
+      )}
+      {scene.notes && (
+        <div className="letter-notes" data-motion="lift">
+          {scene.notes.map((note, index) => (
+            <details className="letter-note" key={note.title} open={index === 0}>
+              <summary>
+                <span className="note-mark" aria-hidden="true">
+                  ✧
+                </span>
+                {note.title}
+                <span className="note-toggle" aria-hidden="true">
+                  +
+                </span>
+              </summary>
+              <p>{note.body}</p>
+            </details>
+          ))}
+        </div>
+      )}
+      {scene.marginalia && (
+        <p className="marginalia" data-motion="soft">
+          {scene.marginalia}
+        </p>
       )}
       {children}
     </div>

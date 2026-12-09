@@ -10,8 +10,11 @@ import { SoundControl } from './components/SoundControl'
 import { Arrow } from './components/Arrow'
 import { StoryChapters } from './components/StoryChapters'
 import { SectionDecor } from './components/SectionDecor'
+import { ThemeControl } from './components/ThemeControl'
 import './App.css'
 import './scroll-story.css'
+import './letter-experience.css'
+import './letter-decor.css'
 
 const { scenes } = resolveScenes(storyConfig.scenes)
 const pad = (number: number) => String(number).padStart(2, '0')
@@ -119,8 +122,11 @@ export default function App() {
             ranfession<span aria-hidden="true">.</span>
           </span>
         </button>
-        {journey.started && <span className="header-note">a story, quietly unfolding</span>}
-        <SoundControl />
+        {journey.started && <span className="header-note">a letter for you</span>}
+        <div className="header-controls">
+          <ThemeControl />
+          <SoundControl />
+        </div>
       </header>
 
       {!journey.started ? (
@@ -152,7 +158,7 @@ export default function App() {
                 <span className="progress-separator">/</span>
                 {pad(scenes.length)}
               </span>
-              <span className="journey-caption">A little courage. Then let the story unfold.</span>
+              <span className="journey-caption">A few pages. All the time you need.</span>
               {motionControl}
             </div>
           </footer>
@@ -165,6 +171,7 @@ export default function App() {
             onReveal={() => dispatch({ type: 'reveal' })}
             onRestart={() => changeView('restart')}
             transitioning={transitioning}
+            reduced={reduced}
           />
           <aside className="reading-rail" aria-label="Story progress">
             <div
@@ -175,18 +182,22 @@ export default function App() {
               <span className="rail-divider" />
               {pad(scenes.length)}
             </div>
-            <nav className="chapter-dots" aria-label="Available chapters">
-              {chapters.map((scene, index) => (
-                <a
-                  key={scene.id}
-                  href={`#chapter-${scene.id}`}
-                  aria-label={`${pad(index + 2)}: ${scene.label}`}
-                  aria-current={currentIndex === index + 1 ? 'location' : undefined}
-                >
-                  <span />
-                </a>
-              ))}
-            </nav>
+            <details className="letter-contents">
+              <summary>Pages</summary>
+              <nav className="chapter-dots" aria-label="Available chapters">
+                {chapters.map((scene, index) => (
+                  <a
+                    key={scene.id}
+                    href={`#chapter-${scene.id}`}
+                    title={scene.label}
+                    aria-label={`${pad(index + 2)}: ${scene.label}`}
+                    aria-current={currentIndex === index + 1 ? 'location' : undefined}
+                  >
+                    <span>{scene.label}</span>
+                  </a>
+                ))}
+              </nav>
+            </details>
             {motionControl}
           </aside>
         </>
