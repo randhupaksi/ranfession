@@ -21,7 +21,7 @@ Pengalaman harus terasa tenang, matang, personal, dan sedikit misterius. Nilainy
 ## Alur saat ini
 
 1. **Invitation:** hero satu layar berisi sapaan, headline, copy pendek, dan tombol **Begin**.
-2. **Story:** Begin membuka halaman cerita yang memakai native vertical scrolling. Chapter punya komposisi visual berbeda. Copy tersedia tanpa klik per fragmen; GSAP menambahkan gerak saat konten mendekati viewport.
+2. **Story:** Begin membuka halaman cerita yang memakai native vertical scrolling. Chapter punya komposisi visual berbeda. Narasi utama tersedia tanpa klik per fragmen; enam catatan tambahan memakai native details dengan catatan pertama setiap kelompok terbuka. GSAP menambahkan gerak saat konten mendekati viewport.
 3. **Confession pending:** pembaca dapat scroll sampai chapter confession. Kalimat utamanya belum dirender sebagai teks visual sebelum tombol **Reveal** ditekan.
 4. **Final Click:** tombol Reveal menjadi tindakan eksplisit untuk mengungkap pengakuan. Jika motion dikurangi, isi muncul tanpa animasi panjang tetapi tindakan Reveal tetap diperlukan.
 5. **Closing:** setelah reveal, penutup tersedia dengan pesan yang tidak meminta jawaban serta tombol **Read again**.
@@ -56,3 +56,11 @@ Login, akun multi-user, dashboard admin, database/inbox pesan, komentar, form ba
 - Cerita harus tetap jelas tanpa suara, animasi, atau aset eksternal.
 - Tidak ada teks penting yang terpotong demi mempertahankan tinggi satu layar.
 - Website publik tidak boleh dipasarkan sebagai rahasia atau terlindungi.
+
+## Komposisi surat saat ini
+
+Sepuluh scene: invitation, beginning, little things, in the margin, realization, ordinary days, whole person, pause, confession, dan closing. Menu Pages memuat nama chapter yang sudah tersedia; closing baru masuk setelah Reveal. Motif utama adalah amplop, kertas, dan garis tinta. Copy tetap draft yang perlu dipersonalisasi dengan detail nyata sebelum digunakan untuk penerima tertentu. Kemungkinan masa depan tidak ditulis sebagai kenangan bersama.
+
+## Bouquet finale
+
+After the revealed closing, a native anchor leads to a large custom SVG bouquet of seven flowers. Stems grow, leaves unfold, and mint and ivory cup-shaped blooms open from the center outward. This visual coda is gated by the confession reveal, sits after the numbered letter chapters, and has its own animation replay. Reduced motion displays the complete garden immediately. It works in both themes without external assets.

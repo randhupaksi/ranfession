@@ -106,3 +106,19 @@ Invalid scene opsional dan ID duplikat dilewati. Jika struktur role wajib rusak,
 - Hindari janji, rasa bersalah, ultimatum, asumsi atas perasaan penerima, atau tekanan untuk merespons.
 - Gunakan apostrof, tanda kutip, dan baris baru langsung sebagai string TypeScript. React meng-escape teks biasa; jangan memasukkan string ke `dangerouslySetInnerHTML`.
 - Uji headline/nama panjang dan body dengan baris baru agar tidak tertutup ornamen atau kontrol.
+
+## Letter experience revision
+
+The experience now has ten scenes: invitation, introduction, attention notes, a margin quotation, realization, possible ordinary days, a full letter, a pause, the gated confession, and closing. Optional `notes: { title, body }[]` create native disclosure subsections; `marginalia` adds a short handwritten-style aside. New narrative layouts are `keepsakes`, `letter`, and `horizon`.
+
+All current copy is an editable starting draft, not a record of a real relationship. Before sending, replace general observations with truthful, non-sensitive details in `src/content/story.ts`, set the sender/recipient names if wanted, and choose the confession sentence that accurately represents your feelings. Do not invent shared memories or publish private conversations. Hypothetical future days are explicitly possibilities.
+
+The art direction follows a letter opened at night: an illustrated envelope, warm paper passages, ink strokes, and a paper ending. `src/letter-experience.css` owns the revision over the existing base styles. Chapter lengths follow their content. A compact Pages disclosure lists only currently available scenes; closing remains unavailable until Reveal. Native note disclosures trigger a scheduled ScrollTrigger refresh because they change chapter height. The fixed reading rail no longer receives a GSAP transform, preventing stale desktop transforms after resizing to mobile.
+
+Audio remains optional procedural ambience; its sound has not been redesigned or listening-tested in this revision. Personal memories and a recipient-specific voice still require the author's own input.
+
+Decorative margin artwork is selected by the narrative layout (or scene role) in `SectionDecor.tsx`. Each layout uses its own ink drawing and paper detail; `letter-decor.css` controls placement and smaller mobile versions. All artwork is hidden from assistive technology and ignores pointer events. No external image assets are required.
+
+The bouquet afterword, invitation, heading, and animation replay label live in storyConfig.bouquet. FlowerFinale is a visual coda after closing rather than a new journey role; it never mounts before confessionRevealed. Bouquet geometry and gradients are local SVG in FlowerFinale.tsx; layout and theme adjustments are in flower-finale.css.
+
+The garden artwork now uses five cupped petals per flower, viewed from the side, with elliptical pollen centers. Mint/ivory gradients, curled leaves, tapered grass blades, and an untied planted base replace the earlier radial pink bouquet. Seven flowers retain different heights, tilts, and sizes. The existing stem/leaf/petal animation and replay remain supported.

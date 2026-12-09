@@ -22,6 +22,7 @@ src/
 ├── App.css                    # Komponen dan gaya dasar pengalaman
 ├── index.css                  # Reset, token tema, focus, dan reduced-motion CSS
 ├── scroll-story.css           # Layout chapter scroll, art direction, dan dekorasi
+├── letter-experience.css      # Komposisi surat, paper sections, catatan, dan Pages
 ├── content/story.ts           # Konten, schema Zod, dan fallback scenes
 ├── lib/journey.ts             # Reducer journey dan penentuan scene yang tersedia
 ├── components/
@@ -57,7 +58,7 @@ flowchart LR
 
 ## Model konten
 
-Setiap scene memiliki `id`, `type`, `label`, `heading`, dan optional `emphasis`.
+Setiap scene memiliki `id`, `type`, `label`, `heading`, dan optional `emphasis`. `marginalia` menambahkan catatan pinggir; `notes` menyimpan judul dan isi catatan yang dibuka melalui native details. Layout narrative tambahan adalah `keepsakes`, `horizon`, dan `letter`.
 
 | `type`       | Konten khusus                              | Peran                                                                                            |
 | ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------ |
@@ -87,3 +88,5 @@ Tidak ada router, server API, database, storage persisten, atau sinkronisasi lin
 - `ExperienceBoundary` mengganti subtree UI dengan halaman sederhana dan tombol **Try again** bila terjadi error render React.
 - Audio yang tidak tersedia tidak memblokir story.
 - Situs memerlukan JavaScript; `index.html` menyediakan keterangan `noscript`.
+
+ThemeControl owns the Light/Dark preference and persists it in browser localStorage. It changes document-root theme tokens; audio and journey state remain independent.

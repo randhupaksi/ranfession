@@ -39,3 +39,23 @@ Entrance hero memakai gerak kata 54px, rotasi kecil, opacity, dan stagger. Saat 
 ## Kewajiban review manual
 
 Kode dan automated tests tidak menggantikan QA dengan keyboard, screen reader, browser zoom/text enlargement, viewport mobile/desktop, landscape, dan setting reduced motion. Periksa contrast champagne/muted pada ukuran teks kecil. Catat browser/perangkat yang benar-benar dipakai saat melaporkan hasil.
+
+## Current letter composition
+
+See the letter revision in [content authoring](content-authoring.md#letter-experience-revision). The current narrative includes native expandable notes, a page navigator, and ten scenes. The final confession gate remains role-based. `letter-experience.css` supplies the paper/ink art direction. Ink paths use a dedicated GSAP drawing timeline; native disclosure changes refresh cached scroll thresholds. Fixed navigation itself is not transformed by GSAP.
+
+SVG ink targets use their HTML wrapper as the layout anchor: SVG does not expose offsetTop/offsetParent. Invalid SVG offsets previously contaminated the sorted trigger queue and left later text hidden. Refresh also resumes interrupted timelines according to their current scroll region. The E2E scroll regression checks computed opacity across desktop/mobile, both directions, and the unlocked closing.
+
+## Theme switch
+
+The header exposes a keyboard-accessible Light/Dark control. The selected theme is stored in localStorage for the current browser. Shared color tokens switch on the document root; the reading header, progress rail, Pages menu, and horizon section also have light-mode surfaces with readable ink. The switch is independent of sound and motion preferences.
+
+Margin illustrations use a separate GSAP ambient layer with slow sine movement, isolated from entrance transforms. ScrollTrigger pauses this movement outside each section. The revealed closing attaches its own ambient layer when mounted. Reduced motion and the Reduce motion control disable these loops.
+
+Decorative entrances now use the sketch motion profile: postage bounces, flowers swing from their stems, margin sketches fly in from the nearest viewport edge, letter details unfold, the heart springs open, and the closing sprig grows from its base. Nested entrance, scroll, and ambient wrappers own separate transforms. Ambient profiles include sway, rock, pulse, hover, flutter, flight, and a closed orbit. Scroll displacement is smaller on phones. All are managed by the existing GSAP context and disabled by reduced motion.
+
+The confession reveal now spans roughly eight seconds: a drawn heart halo precedes staggered words, followed by petals, ink hearts, stars, ribbon, supporting text, and the closing link. ConfessionBloom mounts only after Final Click and is decorative/aria-hidden. Reduced motion renders the revealed content and ornaments immediately. The heading receives focus after Reveal; native scrolling stays available throughout.
+
+Ambient motion now uses closed multi-step timelines instead of a single yoyo tween. Paper planes bank through a returning flight loop, hearts double-pulse then rest, petals tumble, flowers open, and the ribbon alternately stretches and compresses. SVG detail paths animate independently of the ink stroke: steam rises, petals flex, and paperclips swing. Confession hearts, stars, ribbon, and petals use separate inner groups so the reveal timeline retains its own transforms. Travel distances are reduced on phones; offscreen pause and reduced-motion cleanup remain in effect.
+
+FlowerFinale uses useBouquetMotion in the shared motion module. A section-scoped GSAP context owns stem drawing, leaf growth, petal opening, and center reveal (roughly nine seconds); ScrollTrigger starts the sequence as the garden enters view. Flower sway and light motes pause offscreen. Replay restarts only the bouquet. Reduced motion removes all bouquet timelines and keeps the full illustration readable; the illustration has one descriptive accessible label.
